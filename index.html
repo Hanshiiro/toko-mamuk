@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #1a1a1a, #0f0f0f);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+        }
+
+        .login-card {
+            background: #111;
+            padding: 40px 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(168,85,247,0.2);
+            box-shadow: 0 0 20px rgba(168,85,247,0.3);
+            width: 350px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #a855f7;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #a855f7;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #9333ea;
+        }
+
+        a {
+            color: #a855f7;
+            text-decoration: none;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <h2>Login Nexus Shop</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <p style="margin-top:10px;">
+        <a href="register.html">Register</a>
+    </p>
+</div>
+
+<!-- SCRIPT -->
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+
+<script>
+/* FIX KECIL (ANTI BUG SESSION)
+   memastikan role lama tidak ganggu login baru */
+window.onload = function () {
+    localStorage.removeItem("selectedRole");
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin:0;
+            font-family:Poppins;
+            display:flex;
+            height:100vh;
+            background:#f4f7fb;
+        }
+
+        .sidebar {
+            width:240px;
+            background:#111;
+            color:white;
+            display:flex;
+            flex-direction:column;
+        }
+
+        .logo {
+            padding:20px;
+            color:#a855f7;
+            font-weight:700;
+        }
+
+        .menu button {
+            width:100%;
+            padding:12px;
+            background:none;
+            border:none;
+            color:white;
+            text-align:left;
+            cursor:pointer;
+        }
+
+        .menu button:hover {
+            background:#a855f7;
+        }
+
+        .logout {
+            margin-top:auto;
+            padding:12px;
+            background:red;
+            border:none;
+            color:white;
+            cursor:pointer;
+        }
+
+        .main {
+            flex:1;
+            display:flex;
+            flex-direction:column;
+        }
+
+        .topbar {
+            background:white;
+            padding:15px;
+            display:flex;
+            justify-content:space-between;
+        }
+
+        .content {
+            padding:20px;
+        }
+
+        .card {
+            background:white;
+            padding:20px;
+            border-radius:10px;
+        }
+
+        table {
+            width:100%;
+            margin-top:10px;
+        }
+
+        th,td {
+            padding:10px;
+            border-bottom:1px solid #ddd;
+        }
+
+        button.action {
+            padding:6px 10px;
+            border:none;
+            cursor:pointer;
+        }
+
+        .edit { background:orange; color:white; }
+        .delete { background:red; color:white; }
+    </style>
+</head>
+
+<body>
+
+<!-- =======================
+     SECURITY CHECK
+======================= -->
+<script>
+if(localStorage.getItem("isLogin") !== "true"){
+    alert("Login dulu");
+    window.location.href="index.html";
+}
+
+if(localStorage.getItem("selectedRole") !== "admin"){
+    alert("Akses ditolak");
+    window.location.href="role.html";
+}
+</script>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">ADMIN</div>
+
+    <div class="menu">
+        <button onclick="showSection('dashboard')">Dashboard</button>
+        <button onclick="showSection('products')">Produk</button>
+        <button onclick="showSection('orders')">Pesanan</button>
+    </div>
+
+    <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="topbar">
+        <div>Dashboard Admin</div>
+        <div id="username">Admin</div>
+    </div>
+
+    <div class="content">
+
+        <div id="dashboard">
+            <div class="card">
+                Selamat datang, <span id="name"></span>
+            </div>
+        </div>
+
+        <div id="products" style="display:none;">
+            <div class="card">
+                <h3>Produk</h3>
+
+                <!-- tombol tambah (biar admin bisa tambah produk) -->
+                <button onclick="tambahProduk()" style="margin-bottom:10px;padding:8px;background:#a855f7;color:white;border:none;cursor:pointer;">
+                    + Tambah Produk
+                </button>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Harga</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productList"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="orders" style="display:none;">
+            <div class="card">
+                Pesanan masuk
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="js/dashboard-admin.js"></script>
+
+</body>
+</html>
